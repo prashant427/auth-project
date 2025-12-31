@@ -1,0 +1,56 @@
+prashant@prashant:~/work/assigment 2/auth-project$ npm run dev
+
+> auth-project@0.1.0 dev
+> next dev
+
+▲ Next.js 16.1.1 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.48:3000
+- Environments: .env
+
+✓ Starting...
+○ Compiling middleware ...
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+✓ Ready in 22.2s
+○ Compiling /signup ...
+ GET /signup 200 in 47s (compile: 41s, proxy.ts: 526ms, render: 5.0s)
+{
+  username: 'Prashant',
+  email: 'code@example.com',
+  password: '1234567'
+}
+Connected to database
+{
+  username: 'Prashant',
+  email: 'code@example.com',
+  password: '$2b$10$tudoq3O8Wg17y.jby9EhT.TmUMmcNL2cJs2g3DH.KA2H2gf3VYkW6',
+  isVerified: false,
+  isAdmin: false,
+  _id: new ObjectId('6955041edd4aff67012d0c4f'),
+  __v: 0
+}
+ POST /api/users/signup 200 in 4.6s (compile: 2.2s, render: 2.4s)
+ GET /login 200 in 724ms (compile: 420ms, proxy.ts: 100ms, render: 204ms)
+Already connected to database
+{ email: 'code@example.com', password: '1234567' }
+user exists
+{
+  _id: new ObjectId('6955041edd4aff67012d0c4f'),
+  username: 'Prashant',
+  email: 'code@example.com',
+  password: '$2b$10$tudoq3O8Wg17y.jby9EhT.TmUMmcNL2cJs2g3DH.KA2H2gf3VYkW6',
+  isVerified: false,
+  isAdmin: false,
+  __v: 0
+}
+ POST /api/users/login 200 in 878ms (compile: 638ms, render: 240ms)
+ GET /dashboard 200 in 624ms (compile: 519ms, proxy.ts: 26ms, render: 79ms)
+Already connected to database
+ GET /api/users/me 200 in 297ms (compile: 201ms, render: 96ms)
+ GET /api/users/me 200 in 83ms (compile: 11ms, render: 72ms)
+ GET /dashboard 200 in 363ms (compile: 13ms, proxy.ts: 23ms, render: 326ms)
+ GET /api/users/me 200 in 285ms (compile: 83ms, render: 202ms)
+ GET /api/users/logout 200 in 205ms (compile: 191ms, render: 14ms)
+ GET /login 200 in 102ms (compile: 11ms, proxy.ts: 17ms, render: 74ms)
+
+
