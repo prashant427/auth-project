@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Auth Project
+============
 
-## Getting Started
+A minimal Next.js (App Router) authentication example with API routes for signup, login, logout, and a protected user endpoint.
 
-First, run the development server:
+Features
+--------
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+-   Email/password signup and login flows
+-   JWT/session handling for authenticated requests
+-   Simple user model and DB config
+-   Lightweight React UI components for forms
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Quick Start
+-----------
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+-   Requirements: Node 18+, npm or pnpm
+-   Install:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+-   Environment: set variables used by `database/dbconfig.ts` and auth (e.g. `DATABASE_URL`, `JWT_SECRET`)
+-   Run dev server:
 
-## Learn More
+API Endpoints
+-------------
 
-To learn more about Next.js, take a look at the following resources:
+-   `POST /api/users/signup` --- create a new user
+-   `POST /api/users/login` --- authenticate and return token/session
+-   `POST /api/users/logout` --- clear session/token
+-   `GET /api/users/me` --- return current authenticated user
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+(Endpoints implemented under `app/api/users/*`.)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Structure (key files)
+---------------------
 
-## Deploy on Vercel
+-   `app/` --- Next.js app routes and pages
+-   `components/` --- form and UI components
+-   `database/dbconfig.ts` --- DB connection/config
+-   `models/userModel.ts` --- user schema/model
+-   `lib/` --- validation/util helpers
+-   `helpers/getDataFromToken.ts` --- token parsing helper
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Notes
+-----
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+-   Adapt environment and DB settings before running in production.
+-   Expand validation and error handling for production readiness.
